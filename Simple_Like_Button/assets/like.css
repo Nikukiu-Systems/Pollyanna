@@ -1,0 +1,43 @@
+.pollyanna-like-area {
+    text-align: left;
+}
+
+.pollyanna-like-button {
+    border: 0;
+    padding: 0.15em 0.25em;
+    background: transparent;
+    color: var(--pollyanna-like-unliked-color, #666666);
+    font: inherit;
+    font-size: 1.5em;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pollyanna-like-button.is-liked {
+    color: var(--pollyanna-like-liked-color, #e53955);
+}
+
+.pollyanna-like-button:disabled {
+    cursor: default;
+}
+
+.pollyanna-like-area > .pollyanna-like-status {
+    display: block !important;
+    margin-block-start: 0.25em;
+    margin-inline-start: 0 !important;
+    font-size: 0.875em;
+    /* 2行表示: pre-line にすると widget.*.json の \n で改行します（現在の設定）。
+     * 1行表示: normal に変更すると JSON の改行は空白になります。
+     * 狭い画面では、どちらの設定でも幅に合わせて折り返されます。
+     * Two lines: pre-line keeps the \n in widget.*.json (current setting).
+     * One line: change this to normal; the JSON line break becomes a space.
+       Narrow screens may wrap either setting to fit the available width. */
+    white-space: pre-line; /* pre-line：2行表示、normal：1行表示 */
+                           /* pre-line: display on two lines; normal: display on one line. */
+}
+
+.pollyanna-like-count {
+    margin-inline-start: 0.03em;
+    font-size: 0.875em;
+    color: var(--pollyanna-like-count-color, #767676);
+}
